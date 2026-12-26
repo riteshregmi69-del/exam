@@ -1,12 +1,5 @@
 <?php
-$servername = getenv('DB_HOST') ?: 'localhost';
-$username = getenv('DB_USER') ?: 'root';
-$password = getenv('DB_PASSWORD') ?: '';
-$dbname = getenv('DB_NAME') ?: 'mydb';
+require 'config.php';
 
-$conn = new PDO(
-    "mysql:host=$servername;dbname=$dbname;charset=utf8mb4",
-    $username,
-    $password,
-    [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
-);
+$conn = new PDO("mysql:host=$host;dbname=$db;charset=utf8mb4", $user, $pass);
+$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
